@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  /* Orange reads clearly on both the paper and the charcoal surfaces. */
+  :focus-visible {
+    outline: 2px solid #ff5b1f;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #ff5b1f;
+    color: #17181b;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-3 text-sm font-bold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-volt {
+    @apply bg-volt text-ink hover:bg-ink hover:text-volt;
+  }
+  .btn-ink {
+    @apply bg-ink text-paper hover:bg-volt hover:text-ink;
+  }
+  .btn-line {
+    @apply border border-ink text-ink hover:bg-ink hover:text-paper;
+  }
+  .input {
+    @apply w-full border border-ink/30 bg-white px-3.5 py-3 text-base text-ink placeholder:text-steel/70 focus:border-ink;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-[1400px] px-5 md:px-10;
+  }
+}
+
+/* The single orchestrated motion on the site: the hero image is revealed once on load. */
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.reveal-wipe {
+  animation: wipe 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+  }
+}
