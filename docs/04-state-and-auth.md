@@ -34,7 +34,7 @@
 | `TAX_RATE` | 0.14 | VAT, 14% of the subtotal |
 | `SHIPPING_FEE` | 25 | Delivery charge |
 | `FREE_SHIPPING_THRESHOLD` | 1000 | Subtotal at or above this ships free |
-| `MAX_QUANTITY` | 10 | Per-line limit |
+| `MAX_QUANTITY` | 100 | Per-line limit |
 
 ```text
 subtotal = sum(price x quantity)
